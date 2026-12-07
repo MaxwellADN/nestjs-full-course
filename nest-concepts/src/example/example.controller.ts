@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, Post, Body, HttpCode } from '@nestjs/common';
+import { Controller, Get, Param, Query, Post, Body, HttpCode, ParseIntPipe } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 import { CreateExampleDto } from './dto/create-example.dto.js';
 
@@ -17,8 +17,8 @@ export class ExampleController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.exampleService.findOne(Number(id));
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.exampleService.findOne(id);
   }
 
   @Post()
