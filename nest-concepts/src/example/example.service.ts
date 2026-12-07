@@ -30,11 +30,19 @@ export class ExampleService {
     return example;
   }
 
-  async update(id: string, data: Partial<Example>): Promise<Example | null> {
-    return this.exampleModel.findByIdAndUpdate(id, data, { new: true }).exec();
+  async update(id: string, data: Partial<Example>): Promise<Example> {
+    const updated = await this.exampleModel.findByIdAndUpdate(id, data, { new: true }).exec();
+    if (!updated) {
+      throw new NotFoundException(`Example ${id} not found`);
+    }
+    return updated;
   }
 
-  async remove(id: string): Promise<Example | null> {
-    return this.exampleModel.findByIdAndDelete(id).exec();
+  async remove(id: string): Promise<Example> {
+    const deleted = await this.exampleModel.findByIdAndDelete(id).exec();
+    if (!deleted) {
+      throw new NotFoundException(`Example ${id} not found`);
+    }
+    return deleted;
   }
 }
