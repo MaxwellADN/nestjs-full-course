@@ -17,7 +17,7 @@ export class ExampleController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return `Example #${id}`;
+    return { id, name: `Example ${id}` };
   }
 
   @Post()
