@@ -17,7 +17,7 @@ describe('AuthService', () => {
     expect(service).toBeDefined();
   });
 
-  it('login() returns the signed token', () => {
-    expect(service.login({ username: 'max' })).toEqual({ access_token: 'signed-token' });
+  it('login() returns an access token and a refresh token', () => {
+    expect(service.login({ username: 'max' })).toEqual({ access_token: 'signed-token', refresh_token: 'signed-token' });
   });
 });
