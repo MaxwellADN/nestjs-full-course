@@ -29,4 +29,8 @@ export class ExampleService {
     }
     return example;
   }
+
+  async update(id: string, data: Partial<Example>): Promise<Example | null> {
+    return this.exampleModel.findByIdAndUpdate(id, data, { new: true }).exec();
+  }
 }
