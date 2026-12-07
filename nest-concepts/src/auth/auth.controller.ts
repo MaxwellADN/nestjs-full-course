@@ -1,6 +1,8 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
+import { RolesGuard } from './roles.guard.js';
+import { Roles } from './roles.decorator.js';
 
 @Controller('auth')
 export class AuthController {
@@ -15,5 +17,12 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   profile(@Req() req: { user: unknown }) {
     return req.user;
+  }
+
+  @Get('admin')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  admin() {
+    return { message: 'Welcome, admin!' };
   }
 }
