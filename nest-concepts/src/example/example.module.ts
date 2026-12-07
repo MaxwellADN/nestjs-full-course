@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { ExampleController } from './example.controller.js';
 
-@Module({})
+@Module({
+  controllers: [ExampleController]
+})
 export class ExampleModule {}
