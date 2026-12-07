@@ -15,4 +15,11 @@ export class AuthService {
     });
     return { access_token, refresh_token };
   }
+
+  refresh(refreshToken: string) {
+    const payload = this.jwtService.verify(refreshToken, {
+      secret: process.env.JWT_REFRESH_SECRET,
+    });
+    return this.login({ username: payload.username });
+  }
 }
