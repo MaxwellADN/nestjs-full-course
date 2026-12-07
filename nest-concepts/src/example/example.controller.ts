@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Body, HttpCode, ParseIntPipe, UseGuards, Put } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, HttpCode, ParseIntPipe, UseGuards, Put, Delete } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 import { CreateExampleDto } from './dto/create-example.dto.js';
 import { ExampleGuard } from './example.guard.js';
@@ -31,5 +31,10 @@ export class ExampleController {
   @Put(':id')
   update(@Param('id') id: string, @Body() data: { name?: string }) {
     return this.exampleService.update(id, data);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.exampleService.remove(id);
   }
 }

@@ -33,4 +33,8 @@ export class ExampleService {
   async update(id: string, data: Partial<Example>): Promise<Example | null> {
     return this.exampleModel.findByIdAndUpdate(id, data, { new: true }).exec();
   }
+
+  async remove(id: string): Promise<Example | null> {
+    return this.exampleModel.findByIdAndDelete(id).exec();
+  }
 }
