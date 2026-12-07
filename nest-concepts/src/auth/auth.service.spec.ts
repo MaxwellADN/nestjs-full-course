@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { JwtService } from '@nestjs/jwt';
 import { AuthService } from './auth.service.js';
 
 describe('AuthService', () => {
@@ -6,7 +7,7 @@ describe('AuthService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [AuthService],
+      providers: [AuthService, { provide: JwtService, useValue: { sign: () => 'signed-token' } }],
     }).compile();
 
     service = module.get<AuthService>(AuthService);
@@ -14,5 +15,9 @@ describe('AuthService', () => {
 
   it('should be defined', () => {
     expect(service).toBeDefined();
+  });
+
+  it('login() returns the signed token', () => {
+    expect(service.login({ username: 'max' })).toEqual({ access_token: 'signed-token' });
   });
 });
