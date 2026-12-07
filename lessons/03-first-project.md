@@ -32,3 +32,14 @@ Open the folder in Visual Studio Code (`code nest-concepts`). The important file
 | `app.service.ts` | Main service |
 
 Each of these files is detailed in the next videos.
+
+## 4. Start the project
+
+In a terminal opened in Visual Studio Code:
+
+```bash
+npm run start:dev
+```
+
+This starts the application in development mode with automatic reloading (`nest start --watch`).
+Once it is running, open <http://localhost:3000>: the page shows `Hello World!`.
