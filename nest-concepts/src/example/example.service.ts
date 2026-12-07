@@ -1,8 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { ExampleNotFoundException } from './exceptions/example-not-found.exception.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Example } from './schemas/example.schema.js';
 
 @Injectable()
 export class ExampleService {
+  constructor(@InjectModel(Example.name) private exampleModel: Model<Example>) {}
+
   private readonly examples = [
     { id: 1, name: 'First example' },
     { id: 2, name: 'Second example' },
