@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 
 @Controller('example')
@@ -6,8 +6,8 @@ export class ExampleController {
   constructor(private readonly exampleService: ExampleService) {}
 
   @Get()
-  getHello(): string {
-    return this.exampleService.getMessage();
+  getHello(@Query('name') name?: string): string {
+    return name ? `Hello ${name}!` : this.exampleService.getMessage();
   }
 
   @Get('hello')
