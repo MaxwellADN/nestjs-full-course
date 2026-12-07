@@ -9,4 +9,9 @@ export class ExampleController {
   getHello(): string {
     return this.exampleService.getMessage();
   }
+
+  @Get('hello')
+  sayHello(): string {
+    return 'Hello Nest!';
+  }
 }
