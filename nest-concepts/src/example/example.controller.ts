@@ -26,6 +26,6 @@ export class ExampleController {
   @Post()
   @HttpCode(201)
   create(@Body() createExampleDto: CreateExampleDto) {
-    return createExampleDto;
+    return this.exampleService.create(createExampleDto);
   }
 }

@@ -8,6 +8,11 @@ import { Example } from './schemas/example.schema.js';
 export class ExampleService {
   constructor(@InjectModel(Example.name) private exampleModel: Model<Example>) {}
 
+  async create(data: Partial<Example>): Promise<Example> {
+    const created = new this.exampleModel(data);
+    return created.save();
+  }
+
   private readonly examples = [
     { id: 1, name: 'First example' },
     { id: 2, name: 'Second example' },
