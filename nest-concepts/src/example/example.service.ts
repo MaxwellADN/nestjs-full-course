@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { ExampleNotFoundException } from './exceptions/example-not-found.exception.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Example } from './schemas/example.schema.js';
@@ -16,11 +15,6 @@ export class ExampleService {
   async findAll(): Promise<Example[]> {
     return this.exampleModel.find().exec();
   }
-
-  private readonly examples = [
-    { id: 1, name: 'First example' },
-    { id: 2, name: 'Second example' },
-  ];
 
   async findOne(id: string): Promise<Example> {
     const example = await this.exampleModel.findById(id).exec();

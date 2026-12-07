@@ -1,8 +1,7 @@
-import { Controller, Get, Param, Post, Body, HttpCode, ParseIntPipe, UseGuards, Put, Delete } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, HttpCode, Put, Delete } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 import { CreateExampleDto } from './dto/create-example.dto.js';
 import { UpdateExampleDto } from './dto/update-example.dto.js';
-import { ExampleGuard } from './example.guard.js';
 
 @Controller('example')
 export class ExampleController {
