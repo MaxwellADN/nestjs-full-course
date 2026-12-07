@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, Post, Body } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 
 @Controller('example')
@@ -18,5 +18,10 @@ export class ExampleController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return `Example #${id}`;
+  }
+
+  @Post()
+  create(@Body() body: any) {
+    return body;
   }
 }
