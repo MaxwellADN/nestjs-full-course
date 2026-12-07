@@ -1,6 +1,7 @@
-import { Controller, Get, Param, Query, Post, Body, HttpCode, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Param, Query, Post, Body, HttpCode, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 import { CreateExampleDto } from './dto/create-example.dto.js';
+import { ExampleGuard } from './example.guard.js';
 
 @Controller('example')
 export class ExampleController {
@@ -17,6 +18,7 @@ export class ExampleController {
   }
 
   @Get(':id')
+  @UseGuards(ExampleGuard)
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.exampleService.findOne(id);
   }
