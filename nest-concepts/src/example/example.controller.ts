@@ -18,8 +18,7 @@ export class ExampleController {
   }
 
   @Get(':id')
-  @UseGuards(ExampleGuard)
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(@Param('id') id: string) {
     return this.exampleService.findOne(id);
   }
 

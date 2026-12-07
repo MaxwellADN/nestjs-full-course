@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ExampleNotFoundException } from './exceptions/example-not-found.exception.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
@@ -22,10 +22,10 @@ export class ExampleService {
     { id: 2, name: 'Second example' },
   ];
 
-  findOne(id: number) {
-    const example = this.examples.find((e) => e.id === id);
+  async findOne(id: string): Promise<Example> {
+    const example = await this.exampleModel.findById(id).exec();
     if (!example) {
-      throw new ExampleNotFoundException();
+      throw new NotFoundException(`Example ${id} not found`);
     }
     return example;
   }
