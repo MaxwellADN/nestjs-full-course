@@ -13,6 +13,10 @@ export class ExampleService {
     return created.save();
   }
 
+  async findAll(): Promise<Example[]> {
+    return this.exampleModel.find().exec();
+  }
+
   private readonly examples = [
     { id: 1, name: 'First example' },
     { id: 2, name: 'Second example' },

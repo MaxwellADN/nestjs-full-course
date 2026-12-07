@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, Post, Body, HttpCode, ParseIntPipe, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, HttpCode, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
 import { CreateExampleDto } from './dto/create-example.dto.js';
 import { ExampleGuard } from './example.guard.js';
@@ -8,8 +8,8 @@ export class ExampleController {
   constructor(private readonly exampleService: ExampleService) {}
 
   @Get()
-  getHello(@Query('name') name?: string): string {
-    return name ? `Hello ${name}!` : this.exampleService.getMessage();
+  findAll() {
+    return this.exampleService.findAll();
   }
 
   @Get('hello')
