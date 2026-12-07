@@ -8,6 +8,11 @@ export class AuthService {
   login(user: { username: string }) {
     const roles = user.username === 'admin' ? ['admin'] : ['user'];
     const payload = { username: user.username, sub: 1, roles };
-    return { access_token: this.jwtService.sign(payload) };
+    const access_token = this.jwtService.sign(payload, { expiresIn: '15m' });
+    const refresh_token = this.jwtService.sign(payload, {
+      secret: process.env.JWT_REFRESH_SECRET,
+      expiresIn: '7d',
+    });
+    return { access_token, refresh_token };
   }
 }
