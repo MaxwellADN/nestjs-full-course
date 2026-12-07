@@ -22,10 +22,6 @@ export class ExampleService {
     { id: 2, name: 'Second example' },
   ];
 
-  getMessage(): string {
-    return 'Hello from ExampleService!';
-  }
-
   findOne(id: number) {
     const example = this.examples.find((e) => e.id === id);
     if (!example) {
