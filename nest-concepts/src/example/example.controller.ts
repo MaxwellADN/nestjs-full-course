@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query, Post, Body, HttpCode } from '@nestjs/common';
 import { ExampleService } from './example.service.js';
+import { CreateExampleDto } from './dto/create-example.dto.js';
 
 @Controller('example')
 export class ExampleController {
@@ -22,7 +23,7 @@ export class ExampleController {
 
   @Post()
   @HttpCode(201)
-  create(@Body() body: any) {
-    return body;
+  create(@Body() createExampleDto: CreateExampleDto) {
+    return createExampleDto;
   }
 }
