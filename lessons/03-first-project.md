@@ -19,3 +19,16 @@ nest new nest-concepts
 
 Answers given to the questions: package manager `npm`, `@nestjs/observe` no, agent skills none.
 Nest generates the whole base structure and installs the dependencies.
+
+## 3. Explore the project structure
+
+Open the folder in Visual Studio Code (`code nest-concepts`). The important files are in `src`:
+
+| File | Role |
+| --- | --- |
+| `main.ts` | Entry point of the application |
+| `app.module.ts` | Root module |
+| `app.controller.ts` | Main controller |
+| `app.service.ts` | Main service |
+
+Each of these files is detailed in the next videos.
