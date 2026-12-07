@@ -18,7 +18,7 @@ export class ExampleController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return { id, name: `Example ${id}` };
+    return this.exampleService.findOne(Number(id));
   }
 
   @Post()
